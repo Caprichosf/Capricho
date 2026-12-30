@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capricho — Impresión 3D Personalizada & Maquetas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins, Montserrat & Permanent Marker -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Permanent+Marker&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cap-bg': '#0B0612',       // Negro Profundo
+                        'cap-surface': '#1A1024',  // Violeta Oscuro
+                        'cap-purple': '#2F1A5E',   // Morado
+                        'cap-accent': '#8A4DFF',   // Violeta Principal
+                        'cap-light': '#C9A8FF',    // Lila Claro
+                        'cap-cream': '#F7F5EA',    // Crema
+                        'cap-yellow': '#FFD24A',   // Amarillo
+                        'cap-pink': '#F88D8B',     // Rosa Neón
+                        'wa-green': '#25D366',     // Verde oficial WhatsApp
+                        'wa-green-dark': '#1EBE5D', // Hover WhatsApp
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        logo: ['Permanent Marker', 'Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px rgba(138, 77, 255, 0.35)',
+                        'glow-sm': '0 0 15px rgba(138, 77, 255, 0.25)',
+                        'wa-glow': '0 0 22px rgba(37, 211, 102, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0612;
+            color: #F7F5EA;
+            overflow-x: hidden;
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #F7F5EA 0%, #C9A8FF 55%, #8A4DFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(138, 77, 255, 0.22) 0%, rgba(47, 26, 94, 0.12) 35%, rgba(11, 6, 18, 0) 70%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: #8A4DFF;
+            box-shadow: 0 12px 30px rgba(138, 77, 255, 0.2);
+        }
+        /* Animación suave para el toast */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideUp 0.3s ease forwards;
+        }
+        /* Integración invisible del fondo negro de las imágenes del logo sobre fondo oscuro */
+        .logo-blend {
+            mix-blend-mode: screen;
+        }
+        /* Fallback tipográfico estilizado para el logo si no está img/logo-capricho.png */
+        .logo-fallback-text {
+            font-family: 'Permanent Marker', 'Poppins', sans-serif;
+            color: #F7F5EA;
+            text-shadow: 0 0 12px rgba(138, 77, 255, 0.85), 2px 2px 0px #8A4DFF;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cap-accent selection:text-white">
+
+    <!-- =========================================================
+         CONFIGURACIÓN RÁPIDA Y ARCHIVOS DE IMAGEN
+         ---------------------------------------------------------
+         * Los enlaces e imágenes se configuran en el bloque <script>
+         al final del archivo:
+           - WHATSAPP_NUMBER: "5493426141832"
+           - MASCOT_IMG_URL: "https://i.imgur.com/inqijAX.png"
+           - LOGO_TEXT_IMG_URL: "https://i.imgur.com/XjLOYrT.png"
+           - INSTAGRAM_HANDLE: "capricho__sf"
+           - CATALOG_URL: "" (Próximamente)
+         * Todas las imágenes de marca usan mix-blend-mode: screen.
+         ========================================================= -->
+
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-cap-bg/85 border-b border-cap-purple/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo (Mascota + Tipografía) -->
+            <a href="#" class="flex items-center -space-x-1 sm:-space-x-1.5 group">
+                <!-- Mascota / Logo desde MASCOT_IMG_URL -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform relative z-10">
+                    <img data-brand-mascot src="https://i.imgur.com/inqijAX.png" alt="Mascota Capricho" class="w-full h-full object-contain logo-blend" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-cap-accent to-cap-purple flex items-center justify-center shadow-glow-sm">
+                        <svg class="w-6 h-6 text-cap-cream" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.5 7.5L20 5L18.5 11C19.4 12.1 20 13.5 20 15C20 18.9 16.4 22 12 22C7.6 22 4 18.9 4 15C4 13.5 4.6 12.1 5.5 11L4 5L9.5 7.5L12 2ZM9.5 14C8.7 14 8 14.7 8 15.5C8 16.3 8.7 17 9.5 17C10.3 17 11 16.3 11 15.5C11 14.7 10.3 14 9.5 14ZM14.5 14C13.7 14 13 14.7 13 15.5C13 16.3 13.7 17 14.5 17C15.3 17 16 16.3 16 15.5C16 14.7 15.3 14 14.5 14Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Logo tipográfico (LOGO_TEXT_IMG_URL o wordmark fallback) -->
+                <div class="flex flex-col leading-none">
+                    <img data-brand-wordmark src="https://i.imgur.com/XjLOYrT.png" alt="CAPRICHO" class="h-10 sm:h-12 w-auto object-contain logo-blend" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <span data-brand-wordmark-fallback class="hidden logo-fallback-text text-2xl sm:text-[26px] tracking-wide italic">
+                        CAPRICHO
+                    </span>
+                    <span class="text-[9px] tracking-[0.22em] uppercase text-cap-light font-semibold mt-0.5 pl-1">
+                        3D &amp; Maquetas
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cap-cream/85">
+                <a href="#productos" class="hover:text-cap-light transition-colors">Productos</a>
+                <a href="#maquetas" class="hover:text-cap-light transition-colors">Maquetas</a>
+                <a href="#catalogo" class="hover:text-cap-light transition-colors">Catálogo</a>
+                <a href="#como-pedir" class="hover:text-cap-light transition-colors">Cómo pedir</a>
+            </nav>
+
+            <!-- CTA WhatsApp + Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#" data-wa-msg="¡Hola Capricho! Vengo de la web y quiero hacer una consulta." class="wa-link hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cap-surface hover:bg-cap-purple border border-wa-green/50 hover:border-wa-green text-cap-cream text-sm font-semibold shadow-sm transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-lg text-wa-green"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-cap-surface border border-cap-purple text-cap-cream hover:border-cap-accent transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cap-surface border-b border-cap-purple px-4 pt-2 pb-5 space-y-2">
+            <a href="#productos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cap-cream hover:bg-cap-purple/50">Productos</a>
+            <a href="#maquetas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cap-cream hover:bg-cap-purple/50">Maquetas</a>
+            <a href="#catalogo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cap-cream hover:bg-cap-purple/50">Catálogo</a>
+            <a href="#como-pedir" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-cap-cream hover:bg-cap-purple/50">Cómo pedir</a>
+            <a href="#" data-wa-msg="¡Hola Capricho! Vengo de la web y quiero hacer una consulta." class="wa-link flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl bg-wa-green hover:bg-wa-green-dark text-white font-semibold transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                Escribir por WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative bg-hero-glow pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Decorative sparkles -->
+        <div class="absolute top-12 left-8 text-cap-yellow/60 text-2xl animate-pulse hidden sm:block"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="absolute bottom-16 right-12 text-cap-light/40 text-xl animate-pulse hidden sm:block">✦</div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Tagline Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cap-surface border border-cap-accent/50 text-cap-light text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-glow-sm">
+                <span class="text-cap-yellow">✦</span>
+                Desbloqueando necesidades
+                <span class="text-cap-yellow">✦</span>
+            </div>
+
+            <!-- Identidad Visual Principal en el Hero (Cabeza del diablo + Logo) -->
+            <div class="flex flex-row items-center justify-center -space-x-3 sm:-space-x-5 md:-space-x-7 lg:-space-x-8 mb-8">
+                <img data-brand-mascot src="https://i.imgur.com/inqijAX.png" alt="Mascota Capricho" class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 lg:w-48 lg:h-48 object-contain logo-blend shrink-0 relative z-10" onerror="this.classList.add('hidden');">
+                <div class="flex items-center justify-center">
+                    <img data-brand-wordmark src="https://i.imgur.com/XjLOYrT.png" alt="CAPRICHO" class="h-24 sm:h-32 md:h-40 lg:h-44 w-auto max-w-[300px] sm:max-w-[440px] md:max-w-[580px] object-contain logo-blend" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <span data-brand-wordmark-fallback class="hidden logo-fallback-text text-6xl sm:text-7xl md:text-8xl tracking-wide italic block leading-none">
+                        CAPRICHO
+                    </span>
+                </div>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-black italic text-3xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1] mb-6">
+                <span class="text-gradient">Impresión 3D personalizada</span>
+                <br>
+                <span class="text-cap-cream">&amp; Maquetas de precisión</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg md:text-xl text-cap-cream/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Creamos regalos únicos, merch con onda para tu marca y maquetas de arquitectura a escala con nivel de detalle profesional. Hecho en <span class="text-cap-light font-semibold">Santo Tomé / Santa Fe</span>.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#productos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cap-accent hover:bg-cap-accent/90 text-white font-bold text-base shadow-glow transition-all hover:scale-105">
+                    <i class="fa-solid fa-cube"></i>
+                    Ver Precios / Productos
+                </a>
+                <a href="#" data-wa-msg="¡Hola Capricho! Quiero cotizar un proyecto o producto personalizado." class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cap-surface hover:bg-cap-purple border border-wa-green/50 hover:border-wa-green text-cap-cream font-bold text-base transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-xl text-wa-green"></i>
+                    Cotizar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRODUCTOS CON PRECIO FIJO -->
+    <section id="productos" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cap-purple/40">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-cap-accent font-display font-bold text-xs uppercase tracking-[0.25em]">Precios claros</span>
+                <h2 class="font-display font-black italic text-3xl sm:text-4xl text-cap-cream mt-2 mb-4">
+                    Productos destacados
+                </h2>
+                <p class="text-cap-cream/70 max-w-xl mx-auto text-sm sm:text-base">
+                    Elegí tu producto favorito y tocá en <strong class="text-cap-light">Pedir por WhatsApp</strong> para enviarnos los detalles de personalización.
+                </p>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Las tarjetas se renderizan dinámicamente desde el bloque PRODUCTS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN MAQUETAS & PROYECTOS A MEDIDA -->
+    <section id="maquetas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cap-surface/40 border-y border-cap-purple/50">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <!-- Texto -->
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cap-purple/70 border border-cap-accent/40 text-cap-yellow text-xs font-bold uppercase tracking-wider mb-5">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    Arquitectura &amp; Diseño
+                </div>
+                <h2 class="font-display font-black italic text-3xl sm:text-4xl text-cap-cream leading-tight mb-5">
+                    Maquetas de precisión &amp; proyectos a medida
+                </h2>
+                <p class="text-cap-cream/80 text-sm sm:text-base leading-relaxed mb-6">
+                    Impresión 3D pensada para estudiantes de arquitectura, estudios y emprendedores que necesitan resultados fieles a sus planos y escalas.
+                </p>
+                <ul class="space-y-3 text-sm text-cap-cream/85 mb-8">
+                    <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-cap-accent/20 text-cap-light flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                        <span>Trabajamos a partir de tus archivos <strong class="text-cap-light">STL, OBJ, CAD o PDF</strong> con medidas.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-cap-accent/20 text-cap-light flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                        <span>Excelente definición en capas finas, encastres precisos y variedad de colores.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-5 h-5 rounded-full bg-cap-accent/20 text-cap-light flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                        <span>Plazos de entrega claros en <strong class="text-cap-light">Santo Tomé / Santa Fe</strong>.</span>
+                    </li>
+                </ul>
+                <a href="#" data-wa-msg="¡Hola Capricho! Quiero cotizar una maqueta o proyecto 3D a medida. Te paso los archivos y medidas." class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cap-accent hover:bg-cap-accent/90 text-white font-bold text-base shadow-glow transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-xl text-wa-green"></i>
+                    Enviar archivos / Cotizar maqueta
+                </a>
+            </div>
+
+            <!-- Espacio para foto real de maqueta -->
+            <div class="relative rounded-3xl overflow-hidden border border-cap-purple bg-cap-surface aspect-[4/3] flex items-center justify-center shadow-glow-sm">
+                <img src="img/maqueta.jpg" alt="Maqueta de arquitectura impresa en 3D por Capricho" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden p-8 text-center">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-cap-purple/60 border border-cap-accent/40 flex items-center justify-center text-cap-light text-4xl mb-4">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <p class="font-display font-bold text-cap-cream text-lg">Tu foto de maqueta acá</p>
+                    <p class="text-xs text-cap-cream/60 mt-1">Guardá tu imagen como <code class="text-cap-yellow">img/maqueta.jpg</code> o pegá un link directo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CATÁLOGO DESCARGABLE (PRÓXIMAMENTE) -->
+    <section id="catalogo" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-cap-purple/80 via-cap-surface to-cap-bg border border-cap-accent/40 p-8 sm:p-12 text-center shadow-glow-sm relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cap-yellow/15 border border-cap-yellow/50 text-cap-yellow text-xs font-bold uppercase tracking-wider mb-5">
+                <i class="fa-solid fa-clock"></i>
+                Próximamente
+            </div>
+            <h2 class="font-display font-black italic text-3xl sm:text-4xl text-cap-cream mb-4">
+                Catálogo digital en PDF
+            </h2>
+            <p class="text-cap-cream/75 max-w-xl mx-auto text-sm sm:text-base mb-8">
+                Estamos preparando nuestro catálogo completo con precios actualizados, colores disponibles y opciones para marcas. Mientras tanto, pedinos el listado directo por WhatsApp.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" onclick="downloadCatalog()" id="catalog-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cap-surface border border-cap-light/30 text-cap-cream/70 font-bold text-base transition-all hover:border-cap-yellow hover:text-cap-cream">
+                    <i class="fa-solid fa-file-pdf text-cap-yellow"></i>
+                    <span id="catalog-btn-text">Descargar Catálogo (Próximamente)</span>
+                </button>
+                <a href="#" data-wa-msg="¡Hola Capricho! Me gustaría recibir el catálogo / precios cuando esté listo." class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-cap-accent hover:bg-cap-accent/90 text-white font-bold text-base shadow-glow-sm transition-all hover:scale-105">
+                    <i class="fa-brands fa-whatsapp text-xl text-wa-green"></i>
+                    Pedir novedades por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CÓMO PEDIR (3 PASOS) -->
+    <section id="como-pedir" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-cap-accent font-display font-bold text-xs uppercase tracking-[0.25em]">Simple y rápido</span>
+                <h2 class="font-display font-black italic text-3xl sm:text-4xl text-cap-cream mt-2 mb-4">
+                    Cómo pedir
+                </h2>
+                <p class="text-cap-cream/70 max-w-xl mx-auto text-sm sm:text-base">
+                    En tres simples pasos convertimos tu idea o archivo en un producto real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Paso 1 -->
+                <div class="relative rounded-2xl bg-cap-surface border border-cap-purple p-7 card-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-12 h-12 rounded-2xl bg-cap-accent/20 border border-cap-accent/40 text-cap-yellow font-display font-black text-xl flex items-center justify-center">
+                            1
+                        </span>
+                        <i class="fa-solid fa-lightbulb text-2xl text-cap-light/60"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cap-cream mb-2">
+                        Elegí o enviá tu idea
+                    </h3>
+                    <p class="text-sm text-cap-cream/75 leading-relaxed">
+                        Seleccioná un producto del listado o mandanos tu archivo <strong class="text-cap-light">STL, CAD, PDF</strong> o referencia por WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative rounded-2xl bg-cap-surface border border-cap-purple p-7 card-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-12 h-12 rounded-2xl bg-cap-accent/20 border border-cap-accent/40 text-cap-yellow font-display font-black text-xl flex items-center justify-center">
+                            2
+                        </span>
+                        <i class="fa-brands fa-whatsapp text-2xl text-wa-green"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cap-cream mb-2">
+                        Cotizamos y confirmamos
+                    </h3>
+                    <p class="text-sm text-cap-cream/75 leading-relaxed">
+                        Definimos colores, escala, material y plazo de entrega. Te pasamos el presupuesto final y confirmamos tu pedido.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative rounded-2xl bg-cap-surface border border-cap-purple p-7 card-hover">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-12 h-12 rounded-2xl bg-cap-accent/20 border border-cap-accent/40 text-cap-yellow font-display font-black text-xl flex items-center justify-center">
+                            3
+                        </span>
+                        <i class="fa-solid fa-box-open text-2xl text-cap-pink/80"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-cap-cream mb-2">
+                        Imprimimos y entregamos
+                    </h3>
+                    <p class="text-sm text-cap-cream/75 leading-relaxed">
+                        Lo realizamos y ensamblamos en Santo Tomé / Santa Fe y coordinamos el retiro o envío.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="border-t border-cap-purple/70 bg-cap-surface/60 pt-14 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-cap-purple/50 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-2.5">
+                        <img data-brand-mascot src="https://i.imgur.com/inqijAX.png" alt="Mascota Capricho" class="w-10 h-10 object-contain logo-blend" onerror="this.classList.add('hidden');">
+                        <div>
+                            <img data-brand-wordmark src="https://i.imgur.com/XjLOYrT.png" alt="CAPRICHO" class="h-9 w-auto object-contain logo-blend" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <span data-brand-wordmark-fallback class="hidden logo-fallback-text text-3xl tracking-wide italic">
+                                CAPRICHO
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-cap-light text-sm font-medium mt-2">
+                        — Pequeños caprichos —
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a id="ig-link" href="https://instagram.com/capricho__sf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cap-bg border border-cap-purple hover:border-cap-pink text-cap-cream text-sm font-medium transition-colors">
+                        <i class="fa-brands fa-instagram text-cap-pink text-lg"></i>
+                        @capricho__sf
+                    </a>
+                    <a href="#" data-wa-msg="¡Hola Capricho! Vengo de la web y quiero hacer una consulta." class="wa-link inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cap-bg border border-cap-purple hover:border-wa-green text-cap-cream text-sm font-medium transition-colors">
+                        <i class="fa-brands fa-whatsapp text-wa-green text-lg"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cap-cream/55">
+                <p><i class="fa-solid fa-location-dot text-cap-accent mr-1.5"></i> Santo Tomé / Santa Fe, Argentina</p>
+                <p>&copy; <span id="year"></span> Capricho. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="#" data-wa-msg="¡Hola Capricho! Necesito consultar por un pedido." aria-label="Chatear por WhatsApp" class="wa-link fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-wa-green hover:bg-wa-green-dark text-white flex items-center justify-center text-2xl sm:text-3xl shadow-wa-glow transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- CONTENEDOR DE NOTIFICACIÓN TOAST (Sin usar alert()) -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[90%] rounded-2xl bg-cap-surface border border-cap-accent p-4 shadow-glow flex items-start gap-3">
+        <div class="w-8 h-8 shrink-0 rounded-lg bg-cap-accent/20 text-cap-yellow flex items-center justify-center">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div class="flex-1 text-sm">
+            <p class="font-bold text-cap-cream">Catálogo próximamente disponible</p>
+            <p class="text-cap-cream/75 text-xs mt-0.5">
+                Mientras terminamos de armarlo, tocá en <strong class="text-cap-light">Pedir novedades por WhatsApp</strong> y te pasamos precios al instante.
+            </p>
+        </div>
+        <button onclick="hideToast()" class="text-cap-cream/50 hover:text-cap-cream">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT EDITABLE: DATOS DE TU MARCA Y PRODUCTOS
+         ========================================================= -->
+    <script>
+        // 1. CONFIGURACIÓN PRINCIPAL DE TU MARCA
+        const WHATSAPP_NUMBER = "5493426141832";
+        const INSTAGRAM_HANDLE = "capricho__sf";
+        const MASCOT_IMG_URL = "https://i.imgur.com/inqijAX.png";
+        const LOGO_TEXT_IMG_URL = "https://i.imgur.com/XjLOYrT.png";
+        const CATALOG_URL = ""; // Pegá acá el link al PDF cuando esté listo (ej: "https://drive.google.com/...")
+
+        // 2. EDITÁ TUS PRODUCTOS, FOTOS Y PRECIOS FIJOS ACÁ
+        // Poné la ruta o link de tu imagen en "image" o dejalo en "" para ver el ícono violeta.
+        const PRODUCTS = [
+            {
+                title: "Llaveros Personalizados 3D",
+                price: "Desde $2.500",
+                badge: "Más pedido",
+                badgeStyle: "bg-cap-yellow text-cap-bg",
+                icon: "fa-key",
+                image: "",
+                description: "Diseños a pedido con tu logo, nombre o forma favorita. Ideales para souvenirs o tu marca."
+            },
+            {
+                title: "Chops / Vasos Térmicos",
+                price: "Desde $12.000",
+                badge: "Personalizable",
+                badgeStyle: "bg-cap-accent text-white",
+                icon: "fa-mug-hot",
+                image: "",
+                description: "Chops y vasos con relieve o estilo temático en impresión 3D. Excelente regalo original."
+            },
+            {
+                title: "Stickers & Pines Capricho",
+                price: "Desde $1.800",
+                badge: "Nuevo",
+                badgeStyle: "bg-cap-pink text-cap-bg",
+                icon: "fa-star",
+                image: "",
+                description: "Detalles con onda para sumar a tus mochilas, termos, compus o packaging."
+            },
+            {
+                title: "Merch / Soportes 3D",
+                price: "Desde $6.500",
+                badge: "Tendencia",
+                badgeStyle: "bg-cap-light text-cap-bg",
+                icon: "fa-laptop",
+                image: "",
+                description: "Soportes para celular, auriculares y accesorios de escritorio personalizados."
+            }
+        ];
+
+        // Función auxiliar para generar links de WhatsApp
+        function buildWaUrl(message) {
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Renderizar tarjetas de productos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = PRODUCTS.map(prod => {
+                const msg = `¡Hola Capricho! Me interesa pedir: ${prod.title} (${prod.price}). ¿Me pasás más info?`;
+                const mediaContent = prod.image
+                    ? `<img src="${prod.image}" alt="${prod.title}" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=\\'w-16 h-16 rounded-2xl bg-cap-surface/80 border border-cap-light/20 flex items-center justify-center text-cap-light text-3xl shadow-glow-sm\\'><i class=\\'fa-solid ${prod.icon}\\'></i></div>';">`
+                    : `<div class="w-16 h-16 rounded-2xl bg-cap-surface/80 border border-cap-light/20 flex items-center justify-center text-cap-light text-3xl shadow-glow-sm"><i class="fa-solid ${prod.icon}"></i></div>`;
+
+                return `
+                    <article class="rounded-2xl bg-cap-surface border border-cap-purple overflow-hidden flex flex-col card-hover">
+                        <!-- Imagen o Icono de respaldo -->
+                        <div class="relative h-44 bg-gradient-to-br from-cap-purple/70 to-cap-bg flex items-center justify-center border-b border-cap-purple/60 overflow-hidden">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${prod.badgeStyle}">
+                                ${prod.badge}
+                            </span>
+                            ${mediaContent}
+                        </div>
+                        <!-- Contenido -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-lg text-cap-cream mb-1.5 leading-snug">
+                                ${prod.title}
+                            </h3>
+                            <p class="text-xs text-cap-cream/70 leading-relaxed mb-4 flex-1">
+                                ${prod.description}
+                            </p>
+                            <div class="pt-3 border-t border-cap-purple/60 flex items-center justify-between gap-2 mb-4">
+                                <span class="text-[11px] uppercase tracking-wider text-cap-light/80 font-semibold">Precio</span>
+                                <span class="font-display font-black text-lg text-cap-yellow">${prod.price}</span>
+                            </div>
+                            <a href="${buildWaUrl(msg)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cap-accent hover:bg-cap-accent/90 text-white text-sm font-semibold transition-all hover:scale-[1.02]">
+                                <i class="fa-brands fa-whatsapp text-lg text-wa-green"></i>
+                                Pedir por WhatsApp
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Configurar todos los enlaces estáticos de WhatsApp, imágenes de marca y redes
+        function setupLinks() {
+            document.querySelectorAll('.wa-link').forEach(el => {
+                const msg = el.getAttribute('data-wa-msg') || '¡Hola Capricho!';
+                el.setAttribute('href', buildWaUrl(msg));
+                el.setAttribute('target', '_blank');
+                el.setAttribute('rel', 'noopener noreferrer');
+            });
+
+            // Aplicar imagen de mascota desde MASCOT_IMG_URL
+            if (MASCOT_IMG_URL) {
+                document.querySelectorAll('[data-brand-mascot]').forEach(img => {
+                    img.setAttribute('src', MASCOT_IMG_URL);
+                });
+            }
+
+            // Aplicar imagen de la palabra Capricho si LOGO_TEXT_IMG_URL está configurada
+            if (LOGO_TEXT_IMG_URL) {
+                document.querySelectorAll('[data-brand-wordmark]').forEach(img => {
+                    img.setAttribute('src', LOGO_TEXT_IMG_URL);
+                    img.classList.remove('hidden');
+                });
+                document.querySelectorAll('[data-brand-wordmark-fallback]').forEach(el => {
+                    el.classList.add('hidden');
+                });
+            }
+
+            const igLink = document.getElementById('ig-link');
+            igLink.setAttribute('href', `https://instagram.com/${INSTAGRAM_HANDLE}`);
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Si CATALOG_URL tiene link, actualizar texto del botón
+            const catalogBtnText = document.getElementById('catalog-btn-text');
+            if (catalogBtnText && CATALOG_URL) {
+                catalogBtnText.textContent = 'Descargar Catálogo (PDF)';
+            }
+        }
+
+        // 3. FUNCIÓN DEL CATÁLOGO PDF (EDITABLE)
+        let toastTimer;
+        function downloadCatalog() {
+            if (CATALOG_URL) {
+                window.open(CATALOG_URL, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-enter');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 6000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('hidden');
+            toast.classList.remove('toast-enter');
+        }
+
+        // Menú móvil
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            setupLinks();
+        });
+    </script>
+</body>
+</html>
